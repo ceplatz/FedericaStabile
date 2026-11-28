@@ -53,6 +53,16 @@ def clean(content):
         out.append(str(el))
     return '\n'.join(out)
 NAV=[('/','Home'),('/elementor-3345/','Su di me'),('/mentorship-privata/','Mentorship 1:1'),('/vajra-la-scuola-misterica/','Scuola Misterica'),('/blog/','Blog'),('/contatta-federica-stabile/','Contatti')]
+def splash():
+    words=''.join('<span class="w" style="--d:%ss">%s</span>'%(k*1.5,w) for k,w in enumerate(TAGLINE))
+    return SPLASH_HTML.replace('@@WORDS@@',words)
+SPLASH_HTML='''<div id="splash" aria-hidden="true"><div class="s-words">@@WORDS@@</div><span class="s-line"></span>
+<div class="s-brand"><img src="/img/logo.jpeg" alt="" width="110" height="110"><p>Federica Stabile</p></div><button type="button" id="skip">Salta</button></div>
+<script>(function(){var d=document.getElementById("splash"),h=document.documentElement;function end(){h.classList.remove("splash-on");if(d)d.remove();document.body.style.overflow=""}
+if(!h.classList.contains("splash-on")){if(d)d.remove();return}document.body.style.overflow="hidden";
+try{sessionStorage.setItem("splashSeen","1")}catch(e){}
+var t=setTimeout(end,7600);document.getElementById("skip").onclick=d.onclick=function(){clearTimeout(t);end()}})();</script>'''
+SPLASH_HEAD='<script>try{if(!sessionStorage.getItem("splashSeen")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("splash-on")}catch(e){}</script>'
 def layout(title,desc,path,body,og=None,hero=False):
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==path else ""}>{l}</a>' for h,l in NAV)
     og=og or SITE+'/img/IMG_1549-scaled.jpeg'
@@ -61,7 +71,7 @@ def layout(title,desc,path,body,og=None,hero=False):
 <link rel="canonical" href="{SITE}{path}"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.jpeg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css"></head><body>
+<link rel="stylesheet" href="/style.css">{SPLASH_HEAD if hero else ""}</head><body>{splash() if hero else ""}
 <header class="site-header"><a class="brand" href="/"><img src="/img/logo.jpeg" alt="" width="44" height="44"><span>Federica Stabile</span></a>
 <input type="checkbox" id="mt" class="mt"><label for="mt" class="burger" aria-label="Menu"><span></span></label>
 <nav>{nav}</nav></header>
