@@ -63,6 +63,7 @@ if(!h.classList.contains("splash-on")){if(d)d.remove();return}document.body.styl
 try{sessionStorage.setItem("splashSeen","1")}catch(e){}
 var t=setTimeout(end,7600);document.getElementById("skip").onclick=d.onclick=function(){clearTimeout(t);end()}})();</script>'''
 SPLASH_HEAD='<script>try{if(!sessionStorage.getItem("splashSeen")&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("splash-on")}catch(e){}</script>'
+CSSV=hashlib.md5(open(OUT+'/style.css','rb').read()).hexdigest()[:8]
 def layout(title,desc,path,body,og=None,hero=False):
     nav=''.join(f'<a href="{h}"{" aria-current=page" if h==path else ""}>{l}</a>' for h,l in NAV)
     og=og or SITE+'/img/IMG_1549-scaled.jpeg'
@@ -71,15 +72,15 @@ def layout(title,desc,path,body,og=None,hero=False):
 <link rel="canonical" href="{SITE}{path}"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{og}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.jpeg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">{SPLASH_HEAD if hero else ""}</head><body>{splash() if hero else ""}
+<link rel="stylesheet" href="/style.css?v={CSSV}">{SPLASH_HEAD if hero else ""}</head><body>{splash() if hero else ""}
 <header class="site-header"><a class="brand" href="/"><img src="/img/logo.jpeg" alt="" width="44" height="44"><span>Federica Stabile</span></a>
 <input type="checkbox" id="mt" class="mt"><label for="mt" class="burger" aria-label="Menu"><span></span></label>
 <nav>{nav}</nav></header>
 <main class="{'home' if hero else 'page'}">{body}</main>
 <footer class="site-footer"><div class="foot"><div class="contact"><a href="tel:+393518268644">351.826.86.44</a><i>·</i><a href="mailto:info@federicastabile.it">info@federicastabile.it</a><i>·</i><span>Milano</span></div>
-<div class="social"><a href="https://www.youtube.com/channel/UCXi25UgjM4b115zNpuy3CMg" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#1d1a16"/></svg></a>
-<a href="https://www.instagram.com/festasidivina/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
-<a href="https://www.facebook.com/ignitemagic/" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2.5V2H14.6C11.700 2 10 3.700 10 6.300V8H7.500v3.600H10V22h4V11.600h3l.5-3.600z"/></svg></a></div></div>
+<div class="social"><a href="https://www.youtube.com/channel/UCXi25UgjM4b115zNpuy3CMg" rel="noopener" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#1d1a16"/></svg></a>
+<a href="https://www.instagram.com/festasidivina/" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a href="https://www.facebook.com/ignitemagic/" rel="noopener" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2.5V2H14.6C11.700 2 10 3.700 10 6.300V8H7.500v3.600H10V22h4V11.600h3l.5-3.600z"/></svg></a></div></div>
 <p class="legal">© 2025 Federica Stabile – 20124 Milano (MI), P. IVA 12188330968 · <a href="/cookies-policy/">Cookie Policy</a> · <a href="{IUBENDA}" rel="noopener">Privacy Policy</a></p></footer>
 <div class="viridian"><a href="{VIRIDIAN_URL}" rel="noopener">Empowered by Viridian</a></div></body></html>'''
 def write(path,content):
