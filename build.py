@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 ROOT='/home/user/federica-site'; API=ROOT+'/capture/api'; OUT=ROOT+'/site'
 SITE='https://federicastabile.it'
 TAGLINE=['Dharma','Guarigione','Divino Femminile']   # PLACEHOLDER: swap for the 3-word tagline
-VIRIDIAN_URL='https://viridian.example'              # PLACEHOLDER: swap for the real Viridian site
+VIRIDIAN_URL='https://viridiansuite.com'              # PLACEHOLDER: swap for the real Viridian site
 IUBENDA='https://www.iubenda.com/privacy-policy/80516664'
 pages=json.load(open(API+'/wp-pages.json')); posts=json.load(open(API+'/wp-posts.json'))
 media={m['id']:m for m in json.load(open(API+'/wp-media.json'))}
