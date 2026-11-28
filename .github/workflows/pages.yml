@@ -18,8 +18,15 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare site (prefix paths for project-page URL)
+        run: |
+          cp -r site _pub
+          # Remove this step's prefixing once federicastabile.it is the live domain (set BASE to empty)
+          BASE="/${GITHUB_REPOSITORY#*/}"
+          if [ -f site/CNAME ] && [ "${USE_CUSTOM_DOMAIN:-false}" = "true" ]; then BASE=""; fi
+          python3 scripts/prefix.py _pub "$BASE"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _pub
       - id: d
         uses: actions/deploy-pages@v4

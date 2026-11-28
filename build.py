@@ -108,7 +108,7 @@ write('/blog',layout('Blog – Federica Stabile','Articoli, riflessioni e raccon
 side=[('/mentorship-privata/','Mentorship 1:1','Un percorso privato di accompagnamento e guarigione.'),('/vajra-la-scuola-misterica/','Scuola Misterica','Insegnamenti, pratica e cammino iniziatico.'),('/elementor-3345/','Su di me','La storia di Federica e di questo viaggio eroico.')]
 tiles=''.join(f'<a class="tile" href="{h}"><h3>{t}</h3><p>{d}</p><span>Scopri →</span></a>' for h,t,d in side)
 latest=''.join(f'<a class="card" href="/{s}/">{"<img src=%s alt='' loading=lazy>"%f if f else ""}<div><span class="eyebrow">{d}</span><h3>{html.escape(t)}</h3></div></a>' for d,s,t,f,e in plist[:3])
-tag=' <i>·</i> '.join(f'<span>{w}</span>' for w in TAGLINE)
+tag=' '.join(f'<span>{w}{" <i>·</i>" if k<len(TAGLINE)-1 else ""}</span>' for k,w in enumerate(TAGLINE))
 home=f'''<section class="hero"><div class="hero-text"><img class="sun" src="/img/logo.jpeg" alt="Logo Federica Stabile" width="120" height="120"><p class="eyebrow">Federica Stabile</p><h1>{tag}</h1><span class="rule"></span><p class="lead">Ciao e benvenuta nel mio mondo! Sono qui per supportare la guarigione di chi è venuto a giocare un ruolo significativo nell’evoluzione dell’umanità in questo tempo straordinario di trasformazione.</p><p><a class="btn" href="/elementor-3345/">La mia storia</a> <a class="btn ghost" href="/mentorship-privata/">Mentorship 1:1</a></p></div>
 <div class="hero-img"><img src="/img/IMG_1549-scaled.jpeg" alt="Federica Stabile" fetchpriority="high"></div></section>
 <section class="intro prose"><p>Questo servizio verso il Divino è un sentiero iniziato per me migliaia di anni fa. Se sei curiosa, ti racconto come è iniziato questo viaggio eroico in questa vita.</p></section>
