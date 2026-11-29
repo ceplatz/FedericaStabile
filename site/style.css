@@ -92,3 +92,10 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column
 .tile:before{background:linear-gradient(180deg,rgba(29,26,22,.2) 0%,rgba(29,26,22,.55) 45%,rgba(29,26,22,.82) 100%)}
 .tile:hover:before{background:linear-gradient(180deg,rgba(29,26,22,.1) 0%,rgba(29,26,22,.45) 45%,rgba(29,26,22,.75) 100%)}
 .tile h3,.tile p{text-shadow:0 1px 10px rgba(0,0,0,.5)}
+/* Tile text: bigger, sturdier, equal blocks */
+.tile{padding:1.6rem 1.7rem}
+.tile h3{font-size:1.65rem;margin:0 0 .35rem;font-weight:500;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.tile p{font-size:1.08rem;font-weight:400;line-height:1.5;min-height:3em;margin:0 0 .9rem;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.tile span{font-size:.85rem;font-weight:500;letter-spacing:.16em;color:#f1dba4}
+.tile:before{background:linear-gradient(180deg,rgba(29,26,22,.15) 0%,rgba(29,26,22,.6) 40%,rgba(29,26,22,.88) 100%)}
+@media(max-width:600px){.tile p{min-height:0}.tile h3{font-size:1.5rem}}
