@@ -103,7 +103,7 @@ for x in pages:
     t,d=meta(x); title=txt(x['title']['rendered'])
     body=f'<article class="prose"><h1>{html.escape(title)}</h1>{clean(x["content"]["rendered"])}</article>'
     if s=='contatta-federica-stabile':
-        body=f'<article class="prose"><h1>Contatti</h1><p>Scrivimi o chiamami: sarò felice di risponderti.</p><p><a class="btn" href="mailto:info@federicastabile.it">info@federicastabile.it</a> <a class="btn ghost" href="tel:+393518268644">351.826.86.44</a></p><p>Milano (MI)</p></article>'
+        body=f'<article class="prose center"><h1>Contatti</h1><p>Scrivimi o chiamami: sarò felice di risponderti.</p><p><a class="btn" href="mailto:info@federicastabile.it">info@federicastabile.it</a> <a class="btn ghost" href="tel:+393518268644">351.826.86.44</a></p><p>Milano (MI)</p></article>'
     write(f'/{s}',layout(t,d,f'/{s}/',body))
 # posts
 plist=[]

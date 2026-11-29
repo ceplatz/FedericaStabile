@@ -99,3 +99,5 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column
 .tile span{font-size:.85rem;font-weight:500;letter-spacing:.16em;color:#f1dba4}
 .tile:before{background:linear-gradient(180deg,rgba(29,26,22,.15) 0%,rgba(29,26,22,.6) 40%,rgba(29,26,22,.88) 100%)}
 @media(max-width:600px){.tile p{min-height:0}.tile h3{font-size:1.5rem}}
+
+.prose.center{text-align:center}.prose.center .btn{margin:.3rem .3rem}
