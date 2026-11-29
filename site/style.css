@@ -85,3 +85,10 @@ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column
 
 .intro.prose{padding-top:.2rem;padding-bottom:.4rem}
 .hero{padding-bottom:1rem}
+
+.tile{height:250px;min-height:0}.tile p{min-height:2.9em}
+@media(max-width:600px){.tile{height:210px}.tile p{min-height:0}}
+
+.tile:before{background:linear-gradient(180deg,rgba(29,26,22,.2) 0%,rgba(29,26,22,.55) 45%,rgba(29,26,22,.82) 100%)}
+.tile:hover:before{background:linear-gradient(180deg,rgba(29,26,22,.1) 0%,rgba(29,26,22,.45) 45%,rgba(29,26,22,.75) 100%)}
+.tile h3,.tile p{text-shadow:0 1px 10px rgba(0,0,0,.5)}
